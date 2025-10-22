@@ -58,6 +58,7 @@ export default function AddWarehouse() {
           <Button color="inherit" component={Link} href="/stock">
             Stock Levels
           </Button>
+          <Button color="inherit" component={Link} href="/transfers">Transfers</Button>
         </Toolbar>
       </AppBar>
 
