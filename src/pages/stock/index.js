@@ -17,13 +17,11 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
-  AppBar,
-  Toolbar,
   Box,
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
-import InventoryIcon from '@mui/icons-material/Inventory';
+import Layout from '../../components/Layout'; // Shared shell
 
 export default function Stock() {
   const [stock, setStock] = useState([]);
@@ -84,29 +82,7 @@ export default function Stock() {
   };
 
   return (
-    <>
-      <AppBar position="static">
-        <Toolbar>
-          <InventoryIcon sx={{ mr: 2 }} />
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            Inventory Management System
-          </Typography>
-          <Button color="inherit" component={Link} href="/">
-            Dashboard
-          </Button>
-          <Button color="inherit" component={Link} href="/products">
-            Products
-          </Button>
-          <Button color="inherit" component={Link} href="/warehouses">
-            Warehouses
-          </Button>
-          <Button color="inherit" component={Link} href="/stock">
-            Stock Levels
-          </Button>
-          <Button color="inherit" component={Link} href="/transfers">Transfers</Button>
-        </Toolbar>
-      </AppBar>
-
+    <Layout pageTitle="Stock Levels">
       <Container sx={{ mt: 4, mb: 4 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
           <Typography variant="h4" component="h1">
@@ -185,7 +161,6 @@ export default function Stock() {
           </DialogActions>
         </Dialog>
       </Container>
-    </>
+    </Layout>
   );
 }
-

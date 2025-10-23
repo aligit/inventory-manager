@@ -17,13 +17,11 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
-  AppBar,
-  Toolbar,
   Box,
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
-import InventoryIcon from '@mui/icons-material/Inventory';
+import Layout from '../../components/Layout';
 
 export default function Products() {
   const [products, setProducts] = useState([]);
@@ -66,29 +64,7 @@ export default function Products() {
   };
 
   return (
-    <>
-      <AppBar position="static">
-        <Toolbar>
-          <InventoryIcon sx={{ mr: 2 }} />
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            Inventory Management System
-          </Typography>
-          <Button color="inherit" component={Link} href="/">
-            Dashboard
-          </Button>
-          <Button color="inherit" component={Link} href="/products">
-            Products
-          </Button>
-          <Button color="inherit" component={Link} href="/warehouses">
-            Warehouses
-          </Button>
-          <Button color="inherit" component={Link} href="/stock">
-            Stock Levels
-          </Button>
-          <Button color="inherit" component={Link} href="/transfers">Transfers</Button>
-        </Toolbar>
-      </AppBar>
-
+    <Layout pageTitle="Products">
       <Container sx={{ mt: 4, mb: 4 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
           <Typography variant="h4" component="h1">
@@ -108,8 +84,8 @@ export default function Products() {
           <Table>
             <TableHead>
               <TableRow>
-                <TableCell><strong>SKU</strong></TableCell>
                 <TableCell><strong>Name</strong></TableCell>
+                <TableCell><strong>SKU</strong></TableCell>
                 <TableCell><strong>Category</strong></TableCell>
                 <TableCell align="right"><strong>Unit Cost</strong></TableCell>
                 <TableCell align="right"><strong>Reorder Point</strong></TableCell>
@@ -119,11 +95,11 @@ export default function Products() {
             <TableBody>
               {products.map((product) => (
                 <TableRow key={product.id}>
-                  <TableCell>{product.sku}</TableCell>
                   <TableCell>{product.name}</TableCell>
+                  <TableCell>{product.sku}</TableCell>
                   <TableCell>{product.category}</TableCell>
-                  <TableCell align="right">${product.unitCost.toFixed(2)}</TableCell>
-                  <TableCell align="right">{product.reorderPoint}</TableCell>
+                  <TableCell align="right">${product.unitCost?.toFixed(2) || 'N/A'}</TableCell>
+                  <TableCell align="right">{product.reorderPoint || 'N/A'}</TableCell>
                   <TableCell>
                     <IconButton
                       color="primary"
@@ -171,7 +147,6 @@ export default function Products() {
           </DialogActions>
         </Dialog>
       </Container>
-    </>
+    </Layout>
   );
 }
-

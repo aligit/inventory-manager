@@ -3,7 +3,7 @@
     "id": 1,
     "productId": 1,
     "warehouseId": 1,
-    "quantity": 246
+    "quantity": 10
   },
   {
     "id": 2,
@@ -39,7 +39,7 @@
     "id": 7,
     "productId": 4,
     "warehouseId": 1,
-    "quantity": 950
+    "quantity": 150
   },
   {
     "id": 8,

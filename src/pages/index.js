@@ -1,4 +1,4 @@
-// pages/index.js
+// src/pages/index.js
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import {
@@ -15,14 +15,13 @@ import {
   TableHead,
   TableRow,
   Paper,
-  AppBar,
-  Toolbar,
   Button,
   TablePagination,
   TextField,
   MenuItem,
   Skeleton,
   Alert,
+  IconButton,
 } from '@mui/material';
 import InventoryIcon from '@mui/icons-material/Inventory';
 import WarehouseIcon from '@mui/icons-material/Warehouse';
@@ -42,11 +41,13 @@ import {
   LineChart,
   Line,
 } from 'recharts';
+import Layout from '../components/Layout'; // New: Shared shell
 
 export default function Home() {
   const [products, setProducts] = useState([]);
   const [warehouses, setWarehouses] = useState([]);
   const [stock, setStock] = useState([]);
+  const [alerts, setAlerts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [filterCategory, setFilterCategory] = useState('All');
@@ -56,14 +57,16 @@ export default function Home() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [productsData, warehousesData, stockData] = await Promise.all([
+        const [productsData, warehousesData, stockData, alertsData] = await Promise.all([
           fetch('/api/products').then(res => res.json()),
           fetch('/api/warehouses').then(res => res.json()),
           fetch('/api/stock').then(res => res.json()),
+          fetch('/api/alerts').then(res => res.json()).catch(() => [])
         ]);
         setProducts(productsData);
         setWarehouses(warehousesData);
         setStock(stockData);
+        setAlerts(alertsData);
       } catch (err) {
         setError('Failed to load data. Please refresh.');
         console.error(err);
@@ -74,7 +77,6 @@ export default function Home() {
     fetchData();
   }, []);
 
-  // Memoized calcs (like signals – efficient)
   const totalValue = useMemo(() =>
     stock.reduce((sum, item) => {
       const product = products.find(p => p.id === item.productId);
@@ -95,14 +97,10 @@ export default function Home() {
   );
 
   const lowStockCount = useMemo(() =>
-    products.filter(product => {
-      const totalQty = stock.filter(s => s.productId === product.id).reduce((sum, s) => sum + s.quantity, 0);
-      return totalQty < product.reorderPoint;
-    }).length,
-    [products, stock]
+    alerts.filter(a => a.status !== 'resolved').length,
+    [alerts]
   );
 
-  // Chart data
   const warehouseStockData = useMemo(() =>
     warehouses.map(warehouse => ({
       name: warehouse.name,
@@ -132,18 +130,7 @@ export default function Home() {
 
   if (loading) {
     return (
-      <>
-        <AppBar position="static">
-          <Toolbar>
-            <InventoryIcon sx={{ mr: 2 }} />
-            <Typography variant="h6" sx={{ flexGrow: 1 }}>Inventory Management System</Typography>
-            {/* Nav buttons... */}
-            <Button color="inherit" component={Link} href="/products">Products</Button>
-            <Button color="inherit" component={Link} href="/warehouses">Warehouses</Button>
-            <Button color="inherit" component={Link} href="/stock">Stock Levels</Button>
-            <Button color="inherit" component={Link} href="/transfers">Transfers</Button>
-          </Toolbar>
-        </AppBar>
+      <Layout pageTitle="Dashboard"> {/* Wrap loading too – uniform nav */}
         <Container sx={{ mt: 4, mb: 4 }}>
           <Skeleton variant="text" sx={{ fontSize: '2rem', mb: 2, width: '60%' }} />
           <Grid container spacing={3} sx={{ mb: 4 }}>
@@ -156,68 +143,33 @@ export default function Home() {
           <Skeleton variant="text" sx={{ fontSize: '1.5rem', mb: 2 }} />
           <Skeleton variant="rectangular" height={200} />
         </Container>
-      </>
+      </Layout>
     );
   }
 
   if (error) {
     return (
-      <>
-        <AppBar position="static">
-          <Toolbar>
-            <InventoryIcon sx={{ mr: 2 }} />
-            <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-              Inventory Management System
-            </Typography>
-            <Button color="inherit" component={Link} href="/products">
-              Products
-            </Button>
-            <Button color="inherit" component={Link} href="/warehouses">
-              Warehouses
-            </Button>
-            <Button color="inherit" component={Link} href="/stock">
-              Stock Levels
-            </Button>
-          </Toolbar>
-        </AppBar>
+      <Layout pageTitle="Dashboard"> { }
         <Container sx={{ mt: 4, mb: 4 }}>
           <Alert severity="error" sx={{ maxWidth: 600 }}>
             {error}
           </Alert>
         </Container>
-      </>
+      </Layout>
     );
   }
-  return (
-    <>
-      <AppBar position="static">
-        <Toolbar>
-          <InventoryIcon sx={{ mr: 2 }} />
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            Inventory Management System
-          </Typography>
-          <Button color="inherit" component={Link} href="/products">
-            Products
-          </Button>
-          <Button color="inherit" component={Link} href="/warehouses">
-            Warehouses
-          </Button>
-          <Button color="inherit" component={Link} href="/stock">
-            Stock Levels
-          </Button>
-        </Toolbar>
-      </AppBar>
 
+  return (
+    <Layout pageTitle="Dashboard">
       <Container sx={{ mt: 4, mb: 4 }}>
         <Typography variant="h4" component="h1" gutterBottom>
           Dashboard
         </Typography>
 
-        { }
         <Grid container spacing={3} sx={{ mb: 4 }}>
           <Grid item xs={12} sm={6} md={3}>
-            <Card>
-              <CardContent>
+            <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+              <CardContent sx={{ flexGrow: 1 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                   <CategoryIcon sx={{ mr: 1, color: 'primary.main' }} />
                   <Typography variant="h6">Total Products</Typography>
@@ -227,8 +179,8 @@ export default function Home() {
             </Card>
           </Grid>
           <Grid item xs={12} sm={6} md={3}>
-            <Card>
-              <CardContent>
+            <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+              <CardContent sx={{ flexGrow: 1 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                   <WarehouseIcon sx={{ mr: 1, color: 'primary.main' }} />
                   <Typography variant="h6">Warehouses</Typography>
@@ -238,19 +190,31 @@ export default function Home() {
             </Card>
           </Grid>
           <Grid item xs={12} sm={6} md={3}>
-            <Card>
-              <CardContent>
+            <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+              <CardContent sx={{ flexGrow: 1 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                   <WarningIcon sx={{ mr: 1, color: 'warning.main' }} />
                   <Typography variant="h6">Low Stock Items</Typography>
                 </Box>
                 <Typography variant="h3" color="warning.main">{lowStockCount}</Typography>
               </CardContent>
+              {lowStockCount > 0 && (
+                <Button
+                  component={Link}
+                  href="/alerts"
+                  variant="contained"
+                  color="warning"
+                  size="small"
+                  sx={{ mt: 'auto', mb: 1, mx: 1 }}
+                >
+                  View Alerts
+                </Button>
+              )}
             </Card>
           </Grid>
           <Grid item xs={12} sm={6} md={3}>
-            <Card>
-              <CardContent>
+            <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+              <CardContent sx={{ flexGrow: 1 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                   <InventoryIcon sx={{ mr: 1, color: 'primary.main' }} />
                   <Typography variant="h6">Total Inventory Value</Typography>
@@ -261,7 +225,6 @@ export default function Home() {
           </Grid>
         </Grid>
 
-        { }
         <Grid container spacing={3} sx={{ mb: 4 }}>
           <Grid item xs={12} md={6}>
             <Card>
@@ -302,7 +265,6 @@ export default function Home() {
           </Grid>
         </Grid>
 
-        { }
         <Box sx={{ mb: 2 }}>
           <TextField
             select
@@ -368,6 +330,6 @@ export default function Home() {
           />
         </TableContainer>
       </Container>
-    </>
+    </Layout>
   );
 }
