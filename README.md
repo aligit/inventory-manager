@@ -218,8 +218,8 @@ Add an implementation summary at the bottom with:
   (unplug) → Snack "Failed to load...". All CRUD (add/edit/del products/warehouses/stock)
   persists to json – verify files update.
 - Video walkthrough link
-- recharts@^3.3.0 (for dashboard charts – lightweight D3 wrapper,
-auto-responsive; reasoning: smaller than Chart.js, easy MUI integration)
+- recharts (for dashboard charts – lightweight D3 wrapper,
+auto-responsive)
 
 ---
 

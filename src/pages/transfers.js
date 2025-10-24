@@ -20,8 +20,6 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
-  AppBar,
-  Toolbar,
   Button,
   TextField,
   MenuItem,
@@ -31,7 +29,7 @@ import {
   Chip,
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import InventoryIcon from '@mui/icons-material/Inventory';
+import Layout from '../components/Layout'; // Add: Import Layout
 
 export default function Transfers() {
   const [transfers, setTransfers] = useState([]);
@@ -137,18 +135,7 @@ export default function Transfers() {
 
   if (loading) {
     return (
-      <>
-        <AppBar position="static">
-          <Toolbar>
-            <InventoryIcon sx={{ mr: 2 }} />
-            <Typography variant="h6" sx={{ flexGrow: 1 }}>Inventory Management System</Typography>
-            <Button color="inherit" component={Link} href="/">Dashboard</Button>
-            <Button color="inherit" component={Link} href="/products">Products</Button>
-            <Button color="inherit" component={Link} href="/warehouses">Warehouses</Button>
-            <Button color="inherit" component={Link} href="/stock">Stock Levels</Button>
-            <Button color="inherit" component={Link} href="/transfers">Transfers</Button>
-          </Toolbar>
-        </AppBar>
+      <Layout pageTitle="Stock Transfers">
         <Container sx={{ mt: 4, mb: 4 }}>
           <Skeleton variant="text" sx={{ fontSize: '2rem', mb: 2, width: '60%' }} />
           <Grid container spacing={3}>
@@ -160,47 +147,24 @@ export default function Transfers() {
             </Grid>
           </Grid>
         </Container>
-      </>
+      </Layout>
     );
   }
 
   if (error) {
     return (
-      <>
-        <AppBar position="static">
-          <Toolbar>
-            <InventoryIcon sx={{ mr: 2 }} />
-            <Typography variant="h6" sx={{ flexGrow: 1 }}>Inventory Management System</Typography>
-            <Button color="inherit" component={Link} href="/">Dashboard</Button>
-            <Button color="inherit" component={Link} href="/products">Products</Button>
-            <Button color="inherit" component={Link} href="/warehouses">Warehouses</Button>
-            <Button color="inherit" component={Link} href="/stock">Stock Levels</Button>
-            <Button color="inherit" component={Link} href="/transfers">Transfers</Button>
-          </Toolbar>
-        </AppBar>
+      <Layout pageTitle="Stock Transfers">
         <Container sx={{ mt: 4, mb: 4 }}>
           <Alert severity="error" sx={{ maxWidth: 600 }}>
             {error}
           </Alert>
         </Container>
-      </>
+      </Layout>
     );
   }
 
   return (
-    <>
-      <AppBar position="static">
-        <Toolbar>
-          <InventoryIcon sx={{ mr: 2 }} />
-          <Typography variant="h6" sx={{ flexGrow: 1 }}>Inventory Management System</Typography>
-          <Button color="inherit" component={Link} href="/">Dashboard</Button>
-          <Button color="inherit" component={Link} href="/products">Products</Button>
-          <Button color="inherit" component={Link} href="/warehouses">Warehouses</Button>
-          <Button color="inherit" component={Link} href="/stock">Stock Levels</Button>
-          <Button color="inherit" component={Link} href="/transfers">Transfers</Button>
-        </Toolbar>
-      </AppBar>
-
+    <Layout pageTitle="Stock Transfers">
       <Container sx={{ mt: 4, mb: 4 }}>
         <Typography variant="h4" gutterBottom>
           Stock Transfers
@@ -379,6 +343,6 @@ export default function Transfers() {
           </Alert>
         </Snackbar>
       </Container>
-    </>
+    </Layout>
   );
 }

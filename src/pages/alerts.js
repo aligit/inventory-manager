@@ -16,13 +16,11 @@ import {
   Snackbar,
   Alert,
   Skeleton,
-  AppBar,
-  Toolbar,
   IconButton,
-  Badge
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import Link from 'next/link';
+import Layout from '../components/Layout'; // Add: Import Layout
 
 export default function Alerts() {
   const router = useRouter();
@@ -74,37 +72,17 @@ export default function Alerts() {
 
   if (loading) {
     return (
-      <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
-        <Skeleton variant="rectangular" height={60} sx={{ mb: 2 }} />
-        <Skeleton variant="rectangular" height={400} />
-      </Container>
+      <Layout pageTitle="Low Stock Alerts">
+        <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
+          <Skeleton variant="rectangular" height={60} sx={{ mb: 2 }} />
+          <Skeleton variant="rectangular" height={400} />
+        </Container>
+      </Layout>
     );
   }
 
   return (
-    <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static">
-        <Toolbar>
-          <IconButton size="large" edge="start" color="inherit" aria-label="menu" sx={{ mr: 2 }}>
-            <MenuIcon />
-          </IconButton>
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            Low Stock Alerts ({alerts.length})
-          </Typography>
-          <Button color="inherit" component={Link} href="/">
-            Dashboard
-          </Button>
-          <Button color="inherit" component={Link} href="/transfers">
-            Transfers
-          </Button>
-          <Button color="inherit" component={Link} href="/products">
-            Products
-          </Button>
-          <Button color="inherit" component={Link} href="/warehouses">
-            Warehouses
-          </Button>
-        </Toolbar>
-      </AppBar>
+    <Layout pageTitle="Low Stock Alerts">
       <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
         <Typography variant="h4" component="h1" gutterBottom>
           Low Stock Alerts
@@ -198,6 +176,6 @@ export default function Alerts() {
           </Alert>
         </Snackbar>
       </Container>
-    </Box>
+    </Layout>
   );
 }

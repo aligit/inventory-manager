@@ -21,7 +21,6 @@ import {
   MenuItem,
   Skeleton,
   Alert,
-  IconButton,
 } from '@mui/material';
 import InventoryIcon from '@mui/icons-material/Inventory';
 import WarehouseIcon from '@mui/icons-material/Warehouse';
@@ -41,7 +40,7 @@ import {
   LineChart,
   Line,
 } from 'recharts';
-import Layout from '../components/Layout'; // New: Shared shell
+import Layout from '../components/Layout';
 
 export default function Home() {
   const [products, setProducts] = useState([]);
@@ -130,7 +129,7 @@ export default function Home() {
 
   if (loading) {
     return (
-      <Layout pageTitle="Dashboard"> {/* Wrap loading too – uniform nav */}
+      <Layout pageTitle="Dashboard"> { }
         <Container sx={{ mt: 4, mb: 4 }}>
           <Skeleton variant="text" sx={{ fontSize: '2rem', mb: 2, width: '60%' }} />
           <Grid container spacing={3} sx={{ mb: 4 }}>
