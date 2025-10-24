@@ -165,13 +165,61 @@ Record a video demonstration covering:
 ### 3. Update This README
 
 Add an implementation summary at the bottom with:
-- Your name and completion time
-- Features completed
-- Key technical decisions
-- Known limitations
-- Testing instructions
+- Ali Fakheri, ~7 hours over three days
+- Features completed:
+  - (1) Redesigned dashboard with eco-themed UI, metrics (incl.
+    low-stock count), Recharts visualizations (bar for warehouse stock, line for
+    value trend), responsive Grid/Pagination/filtering, loading Skeletons/errors.
+  - (2) Full stock transfer system: /transfers page with form/history table, APIs
+    for CRUD/validation/stock sync, status tracking (pending/completed/failed),
+    Snackbar feedback.
+  - (3) Low-stock alerts: /alerts page for viewing/managing, API
+    to gen/categorize (critical/low via % thresholds), reorder/ack actions updating
+    stock/status, integrated alert count/badge/link in dashboard/nav.
+- Key technical decisions: Stuck with JSON file persistence to match the
+  existing CRUD APIs, using fs sync reads/writes for straightforward atomicity
+  without overcomplicating. Backend handles validation and data enrichment right
+  in the routes (like stock checks pre-transfer) to ensure integrity upfront. On
+  the frontend, leaned on useMemo for calc-heavy stuff like totals and overviews
+  – keeps re-renders minimal by watching deps only. Went with Recharts for
+  dashboard viz since it's super lightweight, handles responsiveness
+  out-of-the-box, and plays nice with MUI. Pulled nav and the alert badge into a
+  shared Layout component for DRY consistency across pages. For alerts, set
+  thresholds as percentages of reorderPoint (e.g., critical under 20%) so it
+  scales nicely for different product volumes. After actions like reorder or
+  transfer, just refetch the data to sync the UI fresh. Skipped Redux entirely –
+  React hooks cover state needs here without the boilerplate.
+- Known limitations: No real DB/transactions. Reorder defaults to warehouse 1 (no select). Mock trend
+  data (real would aggregate historical transfers). No edit for transfers/alerts
+  (focus on create/view/action). Empty transfers.json (test by creating). One
+  resolved alert in alerts.json from testing.
+- Testing instructions: npm install && npm run dev. (fires up at
+  localhost:3000). Quick nav test: Dashboard loads metrics/charts (bar:
+  warehouse totals; line: mock trend – hover Tooltip for values), filter table by
+  "Utensils" (narrows to 2 rows), paginate to 5/page. /transfers: Form starts
+  empty; select Product "Bamboo Spork Set" (ID1), From "Main Distribution Center"
+  (ID1, avail 250), To "West Coast Facility" (ID2), qty=10, notes="Urgent" →
+  Submit: Success snack, history row appears ("Bamboo... → Main → West", green
+  "completed" chip, date). Edge: Qty=300 (>250 avail) → Error snack
+  "Insufficient... Available: 250". Same from/to → "Cannot transfer to same...".
+  Delete row → Confirm dialog, gone + success snack. History empty on fresh
+  start. /alerts.
+  To produce low-stock:
+  Pause dev server, edit `data/stock.json` – e.g., line 1 (Product1
+  WH1, id=1): Change qty 10→5; line 2 (Product1 WH2, id=2): Change
+  qty 154→90 (new total=95 <100 rp); save. Restart dev or refresh
+  /alerts → Auto-gens row ("ECO-UTN-001", "low" orange chip, rec
+  qty=5, "new" warning chip). Ack → "Acknowledged" info chip +
+  success snack. Reorder → Adds 5 to WH1 stock (check json),
+  "resolved" green chip + "Reordered 5 units & resolved" snack.
+  Back to dashboard: Alert count/badge=1 in nav, "View Alerts"
+  button appears (click → /alerts). Fix stock back >rp → Refresh
+  /alerts: Auto-resolves (disappears). Errors: Network fail
+  (unplug) → Snack "Failed to load...". All CRUD (add/edit/del products/warehouses/stock)
+  persists to json – verify files update.
 - Video walkthrough link
-- Any new dependencies added
+- recharts@^3.3.0 (for dashboard charts – lightweight D3 wrapper,
+auto-responsive; reasoning: smaller than Chart.js, easy MUI integration)
 
 ---
 
