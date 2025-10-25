@@ -144,6 +144,7 @@ The existing codebase includes product, warehouse, and stock management features
 ### 2. Video Walkthrough (5-10 minutes) - REQUIRED ⚠️
 
 Record a video demonstration covering:
+https://youtu.be/lLyGAVlYx70
 
 **Feature Demo (4-5 minutes)**
 - Redesigned dashboard walkthrough (demonstrate responsiveness)
